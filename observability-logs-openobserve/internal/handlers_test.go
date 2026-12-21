@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package app
@@ -18,9 +18,9 @@ import (
 
 	openapi_types "github.com/oapi-codegen/runtime/types"
 
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/api/gen"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/observer"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/openobserve"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/api/gen"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/observer"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/openobserve"
 )
 
 func testLogger() *slog.Logger {
@@ -510,7 +510,7 @@ func TestQueryLogs_ComponentScope(t *testing.T) {
 					"_timestamp": float64(time.Date(2025, 1, 1, 12, 0, 0, 0, time.UTC).UnixMicro()),
 					"log":        "test log message",
 					"logLevel":   "INFO",
-					"kubernetes_labels_openchoreo_dev_namespace": "test-ns",
+					"kubernetes_labels_openriti_dev_namespace": "test-ns",
 				},
 			},
 		}

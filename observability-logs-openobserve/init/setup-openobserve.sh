@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright 2026 The OpenChoreo Authors
+# Copyright 2026 The OpenRiti Authors
 # SPDX-License-Identifier: Apache-2.0
 
 ## NOTE
@@ -54,7 +54,7 @@ fi
 
 ## 2. Create an alert template in OpenObserve (required before creating a destination)
 
-TEMPLATE_NAME="openchoreo"
+TEMPLATE_NAME="openriti"
 
 echo "Configuring alert template..."
 
@@ -91,7 +91,7 @@ fi
 
 ## 3. Create a webhook based alert destination in OpenObserve
 
-DESTINATION_NAME="openchoreo"
+DESTINATION_NAME="openriti"
 WEBHOOK_URL="http://logs-adapter:9098/api/v1alpha1/alerts/webhook"
 
 echo "Configuring webhook based alert destination..."

@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package app
@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/api/gen"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/openobserve"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/api/gen"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/openobserve"
 )
 
 var (
@@ -25,7 +25,7 @@ var (
 
 const auditTestLine = `{"schema_version":"1.0","event_id":"0192-a","event_time":"2026-09-16T12:10:00.5Z",` +
 	`"actor":{"type":"user","id":"alice"},"action":"create_project","category":"management",` +
-	`"result":"denied","producer":"openchoreo-api","http":{"method":"POST","path":"/api/v1/projects"},` +
+	`"result":"denied","producer":"openriti-api","http":{"method":"POST","path":"/api/v1/projects"},` +
 	`"resource":{"type":"project","namespace":"default"}}`
 
 type auditSearch struct {
@@ -163,7 +163,7 @@ func TestQueryAuditLogs_ReturnsRecordsTotalAndTimeline(t *testing.T) {
 // publishedAuditLine is a 1.1 record as the producer writes it.
 const publishedAuditLine = `{"schema_version":"1.1","event_id":"0192-b","event_time":"2026-09-16T12:20:00Z",` +
 	`"actor":{"type":"user","id":"u1"},"action":"list_secrets","category":"access","result":"success",` +
-	`"producer":"openchoreo-api","surface":"rest","operation_id":"ListSecrets",` +
+	`"producer":"openriti-api","surface":"rest","operation_id":"ListSecrets",` +
 	`"resource":{"type":"secret","namespace":"acme"},` +
 	`"request":{"parameters":{"container":"api","sinceSeconds":3600,` +
 	`"actor":{"id":["alice"]},"search_scope":{"namespace":"acme"}}},` +

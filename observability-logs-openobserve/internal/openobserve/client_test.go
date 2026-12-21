@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -98,9 +98,9 @@ func TestGetComponentLogs(t *testing.T) {
 					"_timestamp":     float64(time.Date(2025, 1, 1, 12, 0, 0, 0, time.UTC).UnixMicro()),
 					"log":            "ERROR: something failed",
 					"logLevel":       "ERROR",
-					"kubernetes_labels_openchoreo_dev_component_uid": "comp-1",
-					"kubernetes_labels_openchoreo_dev_component":     "my-comp",
-					"kubernetes_labels_openchoreo_dev_namespace":     "test-ns",
+					"kubernetes_labels_openriti_dev_component_uid": "comp-1",
+					"kubernetes_labels_openriti_dev_component":     "my-comp",
+					"kubernetes_labels_openriti_dev_namespace":     "test-ns",
 					"kubernetes_pod_name":                            "pod-1",
 					"kubernetes_namespace_name":                      "k8s-ns",
 					"kubernetes_container_name":                      "main",

@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -13,14 +13,14 @@ import (
 const auditLine = `{"time":"2026-09-16T12:00:00.654321Z","level":"INFO","msg":"AUDIT-LOG",` +
 	`"schema_version":"1.0","event_id":"0192-a","event_time":"2026-09-16T12:00:00.654321Z",` +
 	`"actor":{"type":"user","id":"alice","issuer":"https://idp","entitlements":{"groups":["admins"]}},` +
-	`"action":"create_project","category":"management","result":"success","producer":"openchoreo-api",` +
+	`"action":"create_project","category":"management","result":"success","producer":"openriti-api",` +
 	`"resource":{"type":"project","namespace":"default","metadata":{"a":{"b":{"c":{"d":1}}}}}}`
 
 func TestParseAuditRecord_ReadsTheRecordFromTheLogLine(t *testing.T) {
 	record, err := ParseAuditRecord(map[string]interface{}{
 		"log":                       auditLine,
 		"actor_id":                  "flattened columns are not the source",
-		"kubernetes_namespace_name": "openchoreo-control-plane",
+		"kubernetes_namespace_name": "openriti-control-plane",
 		"kubernetes_pod_name":       "api-0",
 		"kubernetes_container_name": "api-server",
 	})
@@ -38,7 +38,7 @@ func TestParseAuditRecord_ReadsTheRecordFromTheLogLine(t *testing.T) {
 		t.Errorf("resource = %+v, want metadata nested past the flatten level intact", record.Resource)
 	}
 	if record.Collector != (AuditCollectorInfo{
-		NamespaceName: "openchoreo-control-plane", PodName: "api-0", ContainerName: "api-server",
+		NamespaceName: "openriti-control-plane", PodName: "api-0", ContainerName: "api-server",
 	}) {
 		t.Errorf("collector = %+v", record.Collector)
 	}

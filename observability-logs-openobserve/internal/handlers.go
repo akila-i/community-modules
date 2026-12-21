@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package app
@@ -14,9 +14,9 @@ import (
 	"github.com/google/uuid"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/api/gen"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/observer"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/openobserve"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/api/gen"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/observer"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/openobserve"
 )
 
 // LogsHandler implements the generated StrictServerInterface.
@@ -106,7 +106,7 @@ func (h *LogsHandler) QueryLogs(ctx context.Context, request gen.QueryLogsReques
 
 	return gen.QueryLogs200JSONResponse{
 		Body:    toLogsQueryResponse(result),
-		Headers: gen.QueryLogs200ResponseHeaders{OpenChoreoReleaseLineApplied: releaseLineApplied(params.ReleaseLineID, deref(scope.ComponentUid))},
+		Headers: gen.QueryLogs200ResponseHeaders{OpenRitiReleaseLineApplied: releaseLineApplied(params.ReleaseLineID, deref(scope.ComponentUid))},
 	}, nil
 }
 
@@ -195,7 +195,7 @@ func (h *LogsHandler) queryComponentEvents(ctx context.Context, req *gen.EventsQ
 
 	return gen.QueryEvents200JSONResponse{
 		Body:    toEventsQueryResponse(result),
-		Headers: gen.QueryEvents200ResponseHeaders{OpenChoreoReleaseLineApplied: releaseLineApplied(params.ReleaseLineID, params.ComponentID)},
+		Headers: gen.QueryEvents200ResponseHeaders{OpenRitiReleaseLineApplied: releaseLineApplied(params.ReleaseLineID, params.ComponentID)},
 	}, nil
 }
 
@@ -330,7 +330,7 @@ func (h *LogsHandler) CreateAlertRule(ctx context.Context, request gen.CreateAle
 			LastSyncedAt:  &now,
 		},
 		Headers: gen.CreateAlertRule201ResponseHeaders{
-			OpenChoreoReleaseLineApplied: releaseLineApplied(params.ReleaseLineUID, params.ComponentUID),
+			OpenRitiReleaseLineApplied: releaseLineApplied(params.ReleaseLineUID, params.ComponentUID),
 		},
 	}, nil
 }
@@ -486,7 +486,7 @@ func (h *LogsHandler) UpdateAlertRule(ctx context.Context, request gen.UpdateAle
 			LastSyncedAt:  &now,
 		},
 		Headers: gen.UpdateAlertRule200ResponseHeaders{
-			OpenChoreoReleaseLineApplied: releaseLineApplied(params.ReleaseLineUID, params.ComponentUID),
+			OpenRitiReleaseLineApplied: releaseLineApplied(params.ReleaseLineUID, params.ComponentUID),
 		},
 	}, nil
 }
@@ -697,7 +697,7 @@ func toLogAlertParams(req *gen.AlertRuleRequest) openobserve.LogAlertParams {
 	return params
 }
 
-// releaseLineApplied is the OpenChoreo-Release-Line-Applied header value for a query or rule scoped
+// releaseLineApplied is the OpenRiti-Release-Line-Applied header value for a query or rule scoped
 // to a component or one of its release lines, which this adapter matches by line: "true" when it
 // was, empty otherwise.
 func releaseLineApplied(releaseLineID, componentID string) string {

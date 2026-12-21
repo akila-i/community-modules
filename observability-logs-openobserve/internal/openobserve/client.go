@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -399,7 +399,7 @@ func (c *Client) GetWorkflowLogs(ctx context.Context, params WorkflowLogsParams)
 }
 
 // GetComponentEvents queries OpenObserve for Kubernetes events scoped to a component,
-// project, or environment within an OpenChoreo namespace.
+// project, or environment within an OpenRiti namespace.
 func (c *Client) GetComponentEvents(ctx context.Context, params EventsQueryParams) (*EventsResult, error) {
 	if params.ComponentID != "" || params.ReleaseLineID != "" {
 		stored, err := c.storedLineColumns(ctx, c.eventsStream, eventReleaseLineFields)
@@ -851,22 +851,22 @@ func (c *Client) parseApplicationLogEntry(timestamp int64, source map[string]int
 	}
 	// A release line's pods carry the component UID under their own label.
 	entry.ComponentUID = cmp.Or(stringField(source, colComponentID), stringField(source, colReleaseLineComponentID))
-	if v, ok := source["kubernetes_labels_openchoreo_dev_component"].(string); ok {
+	if v, ok := source["kubernetes_labels_openriti_dev_component"].(string); ok {
 		entry.ComponentName = v
 	}
-	if v, ok := source["kubernetes_labels_openchoreo_dev_environment_uid"].(string); ok {
+	if v, ok := source["kubernetes_labels_openriti_dev_environment_uid"].(string); ok {
 		entry.EnvironmentUID = v
 	}
-	if v, ok := source["kubernetes_labels_openchoreo_dev_environment"].(string); ok {
+	if v, ok := source["kubernetes_labels_openriti_dev_environment"].(string); ok {
 		entry.EnvironmentName = v
 	}
-	if v, ok := source["kubernetes_labels_openchoreo_dev_project_uid"].(string); ok {
+	if v, ok := source["kubernetes_labels_openriti_dev_project_uid"].(string); ok {
 		entry.ProjectUID = v
 	}
-	if v, ok := source["kubernetes_labels_openchoreo_dev_project"].(string); ok {
+	if v, ok := source["kubernetes_labels_openriti_dev_project"].(string); ok {
 		entry.ProjectName = v
 	}
-	if v, ok := source["kubernetes_labels_openchoreo_dev_namespace"].(string); ok {
+	if v, ok := source["kubernetes_labels_openriti_dev_namespace"].(string); ok {
 		entry.Namespace = v
 	}
 	if v, ok := source["kubernetes_pod_name"].(string); ok {

@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -44,7 +44,7 @@ func TestGenerateComponentEventsQuery(t *testing.T) {
 		if !strings.Contains(sql, `FROM "k8s_events"`) {
 			t.Errorf("expected events stream in FROM: %s", sql)
 		}
-		if !strings.Contains(sql, `k8s_object_label_openchoreo_dev_namespace = 'default'`) {
+		if !strings.Contains(sql, `k8s_object_label_openriti_dev_namespace = 'default'`) {
 			t.Errorf("expected namespace label filter: %s", sql)
 		}
 		if !strings.Contains(sql, "ORDER BY _timestamp DESC") {
@@ -73,9 +73,9 @@ func TestGenerateComponentEventsQuery(t *testing.T) {
 		sql, q := sqlOf(t, raw)
 
 		for _, want := range []string{
-			"k8s_object_label_openchoreo_dev_project_uid = '1e3c0e8d-05ac-4587-b0e2-90dbb80dded5'",
-			"k8s_object_label_openchoreo_dev_component_uid = '9f88452c-0f3f-4cc9-bd77-dd6158fd23b9'",
-			"k8s_object_label_openchoreo_dev_environment_uid = '8430d38a-01fa-43a6-ab87-109710b5f1ae'",
+			"k8s_object_label_openriti_dev_project_uid = '1e3c0e8d-05ac-4587-b0e2-90dbb80dded5'",
+			"k8s_object_label_openriti_dev_component_uid = '9f88452c-0f3f-4cc9-bd77-dd6158fd23b9'",
+			"k8s_object_label_openriti_dev_environment_uid = '8430d38a-01fa-43a6-ab87-109710b5f1ae'",
 			"ORDER BY _timestamp ASC",
 		} {
 			if !strings.Contains(sql, want) {
@@ -192,13 +192,13 @@ func TestParseEventEntry(t *testing.T) {
 		"k8s_object_kind":    "Job",
 		"k8s_object_name":    "build-123-abc",
 		"k8s_namespace_name": "dp-default-development",
-		"k8s_object_label_openchoreo_dev_component":       "github-issue-reporter",
-		"k8s_object_label_openchoreo_dev_component_uid":   "9f88452c-0f3f-4cc9-bd77-dd6158fd23b9",
-		"k8s_object_label_openchoreo_dev_project":         "default",
-		"k8s_object_label_openchoreo_dev_project_uid":     "1e3c0e8d-05ac-4587-b0e2-90dbb80dded5",
-		"k8s_object_label_openchoreo_dev_environment":     "development",
-		"k8s_object_label_openchoreo_dev_environment_uid": "8430d38a-01fa-43a6-ab87-109710b5f1ae",
-		"k8s_object_label_openchoreo_dev_namespace":       "default",
+		"k8s_object_label_openriti_dev_component":       "github-issue-reporter",
+		"k8s_object_label_openriti_dev_component_uid":   "9f88452c-0f3f-4cc9-bd77-dd6158fd23b9",
+		"k8s_object_label_openriti_dev_project":         "default",
+		"k8s_object_label_openriti_dev_project_uid":     "1e3c0e8d-05ac-4587-b0e2-90dbb80dded5",
+		"k8s_object_label_openriti_dev_environment":     "development",
+		"k8s_object_label_openriti_dev_environment_uid": "8430d38a-01fa-43a6-ab87-109710b5f1ae",
+		"k8s_object_label_openriti_dev_namespace":       "default",
 	}
 
 	entry := parseEventEntry(ts.UnixMicro(), source)

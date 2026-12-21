@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package app
@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/api/gen"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/openobserve"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/api/gen"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/openobserve"
 )
 
 const (
@@ -25,12 +25,12 @@ const (
 
 // releaseLineColumns are the stream columns once a release line's pods have logged.
 var releaseLineColumns = []string{
-	"kubernetes_labels_openchoreo_dev_component_uid",
-	"kubernetes_labels_openchoreo_dev_release_line_uid",
-	"kubernetes_labels_openchoreo_dev_release_line_component_uid",
-	"k8s_object_label_openchoreo_dev_component_uid",
-	"k8s_object_label_openchoreo_dev_release_line_uid",
-	"k8s_object_label_openchoreo_dev_release_line_component_uid",
+	"kubernetes_labels_openriti_dev_component_uid",
+	"kubernetes_labels_openriti_dev_release_line_uid",
+	"kubernetes_labels_openriti_dev_release_line_component_uid",
+	"k8s_object_label_openriti_dev_component_uid",
+	"k8s_object_label_openriti_dev_release_line_uid",
+	"k8s_object_label_openriti_dev_release_line_component_uid",
 }
 
 // lineServer fakes OpenObserve's stream schema, search and alert endpoints. It records the
@@ -108,11 +108,11 @@ func TestQueryLogs_ReleaseLineHeader(t *testing.T) {
 			if !is {
 				t.Fatalf("expected 200 response, got %T", resp)
 			}
-			if !strings.Contains(sent(), "kubernetes_labels_openchoreo_dev_"+tt.want) {
+			if !strings.Contains(sent(), "kubernetes_labels_openriti_dev_"+tt.want) {
 				t.Errorf("the line scope did not reach the OpenObserve query, want %s in %s", tt.want, sent())
 			}
-			if got := ok.Headers.OpenChoreoReleaseLineApplied; got != "true" {
-				t.Errorf("OpenChoreo-Release-Line-Applied = %q, want true", got)
+			if got := ok.Headers.OpenRitiReleaseLineApplied; got != "true" {
+				t.Errorf("OpenRiti-Release-Line-Applied = %q, want true", got)
 			}
 		})
 	}
@@ -134,8 +134,8 @@ func TestQueryLogs_WorkflowScopeNoReleaseLineHeader(t *testing.T) {
 	if !is {
 		t.Fatalf("expected 200 response, got %T", resp)
 	}
-	if got := ok.Headers.OpenChoreoReleaseLineApplied; got != "" {
-		t.Errorf("OpenChoreo-Release-Line-Applied = %q, want empty", got)
+	if got := ok.Headers.OpenRitiReleaseLineApplied; got != "" {
+		t.Errorf("OpenRiti-Release-Line-Applied = %q, want empty", got)
 	}
 }
 
@@ -175,11 +175,11 @@ func TestQueryEvents_ReleaseLineHeader(t *testing.T) {
 			if !is {
 				t.Fatalf("expected 200 response, got %T", resp)
 			}
-			if !strings.Contains(sent(), "k8s_object_label_openchoreo_dev_"+tt.want) {
+			if !strings.Contains(sent(), "k8s_object_label_openriti_dev_"+tt.want) {
 				t.Errorf("the line scope did not reach the OpenObserve query, want %s in %s", tt.want, sent())
 			}
-			if got := ok.Headers.OpenChoreoReleaseLineApplied; got != "true" {
-				t.Errorf("OpenChoreo-Release-Line-Applied = %q, want true", got)
+			if got := ok.Headers.OpenRitiReleaseLineApplied; got != "true" {
+				t.Errorf("OpenRiti-Release-Line-Applied = %q, want true", got)
 			}
 		})
 	}
@@ -211,7 +211,7 @@ func TestAlertRules_ReleaseLine(t *testing.T) {
 		notWant string
 	}{
 		"release line": {line: ptr(testLineUID), want: "release_line_uid = '" + testLineUID + "'", notWant: "component_uid"},
-		"main line":    {want: "component_uid = '" + testComponentUID + "' AND kubernetes_labels_openchoreo_dev_release_line_uid IS NULL"},
+		"main line":    {want: "component_uid = '" + testComponentUID + "' AND kubernetes_labels_openriti_dev_release_line_uid IS NULL"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			handler, sent := lineServer(t)
@@ -234,11 +234,11 @@ func TestAlertRules_ReleaseLine(t *testing.T) {
 				t.Fatalf("expected 200 response, got %T", updated)
 			}
 			for kind, got := range map[string]string{
-				"create": createResp.Headers.OpenChoreoReleaseLineApplied,
-				"update": updateResp.Headers.OpenChoreoReleaseLineApplied,
+				"create": createResp.Headers.OpenRitiReleaseLineApplied,
+				"update": updateResp.Headers.OpenRitiReleaseLineApplied,
 			} {
 				if got != "true" {
-					t.Errorf("%s OpenChoreo-Release-Line-Applied = %q, want true", kind, got)
+					t.Errorf("%s OpenRiti-Release-Line-Applied = %q, want true", kind, got)
 				}
 			}
 

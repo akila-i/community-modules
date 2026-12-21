@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -29,27 +29,27 @@ const (
 	// evObjectNamespace is the Kubernetes namespace the event was emitted in.
 	evObjectNamespace = "k8s_namespace_name"
 
-	// evLabelPrefix is the column prefix for OpenChoreo labels copied onto the
+	// evLabelPrefix is the column prefix for OpenRiti labels copied onto the
 	// event's involved object by the k8seventenrich processor.
-	evLabelPrefix = "k8s_object_label_openchoreo_dev_"
+	evLabelPrefix = "k8s_object_label_openriti_dev_"
 
-	// evComponentName is the OpenChoreo component name label column.
+	// evComponentName is the OpenRiti component name label column.
 	evComponentName = evLabelPrefix + "component"
-	// evComponentID is the OpenChoreo component UID label column.
+	// evComponentID is the OpenRiti component UID label column.
 	evComponentID = evLabelPrefix + "component_uid"
-	// evProjectName is the OpenChoreo project name label column.
+	// evProjectName is the OpenRiti project name label column.
 	evProjectName = evLabelPrefix + "project"
-	// evProjectID is the OpenChoreo project UID label column.
+	// evProjectID is the OpenRiti project UID label column.
 	evProjectID = evLabelPrefix + "project_uid"
-	// evEnvironmentName is the OpenChoreo environment name label column.
+	// evEnvironmentName is the OpenRiti environment name label column.
 	evEnvironmentName = evLabelPrefix + "environment"
-	// evEnvironmentID is the OpenChoreo environment UID label column.
+	// evEnvironmentID is the OpenRiti environment UID label column.
 	evEnvironmentID = evLabelPrefix + "environment_uid"
-	// evReleaseLineID is the OpenChoreo release line UID label column.
+	// evReleaseLineID is the OpenRiti release line UID label column.
 	evReleaseLineID = evLabelPrefix + "release_line_uid"
 	// evReleaseLineComponentID is the component UID label column on a release line's objects.
 	evReleaseLineComponentID = evLabelPrefix + "release_line_component_uid"
-	// evNamespaceName is the OpenChoreo namespace name label column.
+	// evNamespaceName is the OpenRiti namespace name label column.
 	evNamespaceName = evLabelPrefix + "namespace"
 )
 

@@ -1,4 +1,4 @@
-module github.com/openchoreo/community-modules/observability-logs-openobserve
+module github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve
 
 go 1.27.3
 

@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package app
@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/api/gen"
-	"github.com/openchoreo/community-modules/observability-logs-openobserve/internal/openobserve"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/api/gen"
+	"github.com/openriti-platform/ecosystem-modules/observability-logs-openobserve/internal/openobserve"
 )
 
 var (
@@ -91,16 +91,16 @@ func TestQueryPlatformLogs_NilBody(t *testing.T) {
 
 func TestQueryPlatformLogs_Success(t *testing.T) {
 	server := platformServer(t, nil, []map[string]interface{}{{
-		"_timestamp":                             float64(pfStart.UnixMicro()),
-		"log":                                    "ERROR something failed",
-		"openchoreo_cluster_instance":            "cluster1",
-		"kubernetes_namespace_name":              "ns1",
-		"kubernetes_pod_name":                    "pod-1",
-		"kubernetes_container_name":              "app",
-		"kubernetes_pod_ip":                      "10.0.0.1",
-		"kubernetes_host":                        "node-1",
-		"kubernetes_container_image":             "img:1",
-		"kubernetes_labels_openchoreo_dev_plane": "dataplane",
+		"_timestamp":                           float64(pfStart.UnixMicro()),
+		"log":                                  "ERROR something failed",
+		"openriti_cluster_instance":            "cluster1",
+		"kubernetes_namespace_name":            "ns1",
+		"kubernetes_pod_name":                  "pod-1",
+		"kubernetes_container_name":            "app",
+		"kubernetes_pod_ip":                    "10.0.0.1",
+		"kubernetes_host":                      "node-1",
+		"kubernetes_container_image":           "img:1",
+		"kubernetes_labels_openriti_dev_plane": "dataplane",
 	}}, 42)
 	defer server.Close()
 
@@ -126,7 +126,7 @@ func TestQueryPlatformLogs_Success(t *testing.T) {
 		t.Errorf("nodeName not carried through")
 	}
 	// The label key is handed back in Kubernetes spelling so it can be sent back as a filter.
-	if entry.Labels == nil || (*entry.Labels)["openchoreo.dev/plane"] != "dataplane" {
+	if entry.Labels == nil || (*entry.Labels)["openriti.dev/plane"] != "dataplane" {
 		t.Errorf("labels = %v", entry.Labels)
 	}
 	// Total comes from the second round trip, not from the size of the page.
@@ -341,7 +341,7 @@ func TestQueryPlatformLogs_AcceptsValidLabelKey(t *testing.T) {
 	defer server.Close()
 
 	req := platformLogsRequest()
-	labels := map[string]string{"openchoreo.dev/plane": "dataplane"}
+	labels := map[string]string{"openriti.dev/plane": "dataplane"}
 	req.Body.Labels = &labels
 
 	resp, err := platformHandler(t, server.URL).QueryPlatformLogs(context.Background(), req)
@@ -351,7 +351,7 @@ func TestQueryPlatformLogs_AcceptsValidLabelKey(t *testing.T) {
 	if _, ok := resp.(gen.QueryPlatformLogs200JSONResponse); !ok {
 		t.Fatalf("expected 200 response, got %T", resp)
 	}
-	if len(sqls) == 0 || !strings.Contains(sqls[0], `"kubernetes_labels_openchoreo_dev_plane" = 'dataplane'`) {
+	if len(sqls) == 0 || !strings.Contains(sqls[0], `"kubernetes_labels_openriti_dev_plane" = 'dataplane'`) {
 		t.Errorf("label filter did not reach the query: %v", sqls)
 	}
 }

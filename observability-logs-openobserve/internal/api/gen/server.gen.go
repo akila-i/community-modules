@@ -417,7 +417,7 @@ type QueryEventsResponseObject interface {
 }
 
 type QueryEvents200ResponseHeaders struct {
-	OpenChoreoReleaseLineApplied string
+	OpenRitiReleaseLineApplied string
 }
 
 type QueryEvents200JSONResponse struct {
@@ -427,7 +427,7 @@ type QueryEvents200JSONResponse struct {
 
 func (response QueryEvents200JSONResponse) VisitQueryEventsResponse(w http.ResponseWriter) error {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("OpenChoreo-Release-Line-Applied", fmt.Sprint(response.Headers.OpenChoreoReleaseLineApplied))
+	w.Header().Set("OpenRiti-Release-Line-Applied", fmt.Sprint(response.Headers.OpenRitiReleaseLineApplied))
 	w.WriteHeader(200)
 
 	return json.NewEncoder(w).Encode(response.Body)
@@ -487,7 +487,7 @@ type QueryLogsResponseObject interface {
 }
 
 type QueryLogs200ResponseHeaders struct {
-	OpenChoreoReleaseLineApplied string
+	OpenRitiReleaseLineApplied string
 }
 
 type QueryLogs200JSONResponse struct {
@@ -497,7 +497,7 @@ type QueryLogs200JSONResponse struct {
 
 func (response QueryLogs200JSONResponse) VisitQueryLogsResponse(w http.ResponseWriter) error {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("OpenChoreo-Release-Line-Applied", fmt.Sprint(response.Headers.OpenChoreoReleaseLineApplied))
+	w.Header().Set("OpenRiti-Release-Line-Applied", fmt.Sprint(response.Headers.OpenRitiReleaseLineApplied))
 	w.WriteHeader(200)
 
 	return json.NewEncoder(w).Encode(response.Body)
@@ -548,7 +548,7 @@ type CreateAlertRuleResponseObject interface {
 }
 
 type CreateAlertRule201ResponseHeaders struct {
-	OpenChoreoReleaseLineApplied string
+	OpenRitiReleaseLineApplied string
 }
 
 type CreateAlertRule201JSONResponse struct {
@@ -558,7 +558,7 @@ type CreateAlertRule201JSONResponse struct {
 
 func (response CreateAlertRule201JSONResponse) VisitCreateAlertRuleResponse(w http.ResponseWriter) error {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("OpenChoreo-Release-Line-Applied", fmt.Sprint(response.Headers.OpenChoreoReleaseLineApplied))
+	w.Header().Set("OpenRiti-Release-Line-Applied", fmt.Sprint(response.Headers.OpenRitiReleaseLineApplied))
 	w.WriteHeader(201)
 
 	return json.NewEncoder(w).Encode(response.Body)
@@ -689,7 +689,7 @@ type UpdateAlertRuleResponseObject interface {
 }
 
 type UpdateAlertRule200ResponseHeaders struct {
-	OpenChoreoReleaseLineApplied string
+	OpenRitiReleaseLineApplied string
 }
 
 type UpdateAlertRule200JSONResponse struct {
@@ -699,7 +699,7 @@ type UpdateAlertRule200JSONResponse struct {
 
 func (response UpdateAlertRule200JSONResponse) VisitUpdateAlertRuleResponse(w http.ResponseWriter) error {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("OpenChoreo-Release-Line-Applied", fmt.Sprint(response.Headers.OpenChoreoReleaseLineApplied))
+	w.Header().Set("OpenRiti-Release-Line-Applied", fmt.Sprint(response.Headers.OpenRitiReleaseLineApplied))
 	w.WriteHeader(200)
 
 	return json.NewEncoder(w).Encode(response.Body)

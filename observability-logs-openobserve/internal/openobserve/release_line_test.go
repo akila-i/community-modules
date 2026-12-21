@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -73,20 +73,20 @@ func TestGenerateComponentLogsQuery_ReleaseLine(t *testing.T) {
 		"main line": {
 			edit: func(*ComponentLogsParams) {},
 			want: []string{
-				"kubernetes_labels_openchoreo_dev_component_uid = 'comp-uid'",
-				"kubernetes_labels_openchoreo_dev_release_line_uid IS NULL",
+				"kubernetes_labels_openriti_dev_component_uid = 'comp-uid'",
+				"kubernetes_labels_openriti_dev_release_line_uid IS NULL",
 			},
 			notWant: []string{"release_line_component_uid"},
 		},
 		"every line": {
 			edit: func(p *ComponentLogsParams) { p.AllReleaseLines = true },
-			want: []string{"(kubernetes_labels_openchoreo_dev_component_uid = 'comp-uid' OR " +
-				"kubernetes_labels_openchoreo_dev_release_line_component_uid = 'comp-uid')"},
+			want: []string{"(kubernetes_labels_openriti_dev_component_uid = 'comp-uid' OR " +
+				"kubernetes_labels_openriti_dev_release_line_component_uid = 'comp-uid')"},
 			notWant: []string{"IS NULL"},
 		},
 		"one line": {
 			edit:    func(p *ComponentLogsParams) { p.ReleaseLineID = testReleaseLineID },
-			want:    []string{"kubernetes_labels_openchoreo_dev_release_line_uid = '" + testReleaseLineID + "'"},
+			want:    []string{"kubernetes_labels_openriti_dev_release_line_uid = '" + testReleaseLineID + "'"},
 			notWant: []string{"component_uid"},
 		},
 	}
@@ -134,20 +134,20 @@ func TestGenerateComponentEventsQuery_ReleaseLine(t *testing.T) {
 		return sql
 	}
 
-	if sql := sqlFor(params); !strings.Contains(sql, "k8s_object_label_openchoreo_dev_component_uid = 'comp-uid' AND "+
-		"k8s_object_label_openchoreo_dev_release_line_uid IS NULL") {
+	if sql := sqlFor(params); !strings.Contains(sql, "k8s_object_label_openriti_dev_component_uid = 'comp-uid' AND "+
+		"k8s_object_label_openriti_dev_release_line_uid IS NULL") {
 		t.Errorf("a component query must cover its main line only: %s", sql)
 	}
 
 	params.AllReleaseLines = true
-	if sql := sqlFor(params); !strings.Contains(sql, "(k8s_object_label_openchoreo_dev_component_uid = 'comp-uid' OR "+
-		"k8s_object_label_openchoreo_dev_release_line_component_uid = 'comp-uid')") || strings.Contains(sql, "IS NULL") {
+	if sql := sqlFor(params); !strings.Contains(sql, "(k8s_object_label_openriti_dev_component_uid = 'comp-uid' OR "+
+		"k8s_object_label_openriti_dev_release_line_component_uid = 'comp-uid')") || strings.Contains(sql, "IS NULL") {
 		t.Errorf("an every line query must cover its main line's and release lines' objects: %s", sql)
 	}
 
 	params.ReleaseLineID = testReleaseLineID
 	sql := sqlFor(params)
-	if !strings.Contains(sql, "k8s_object_label_openchoreo_dev_release_line_uid = '"+testReleaseLineID+"'") ||
+	if !strings.Contains(sql, "k8s_object_label_openriti_dev_release_line_uid = '"+testReleaseLineID+"'") ||
 		strings.Contains(sql, "component_uid") {
 		t.Errorf("a release line query must match the line UID alone: %s", sql)
 	}
@@ -176,7 +176,7 @@ func TestGenerateAlertConfig_ReleaseLine(t *testing.T) {
 	}
 
 	sql, attrs := alert(params)
-	if !strings.HasSuffix(sql, "AND kubernetes_labels_openchoreo_dev_component_uid = 'comp-uid'") {
+	if !strings.HasSuffix(sql, "AND kubernetes_labels_openriti_dev_component_uid = 'comp-uid'") {
 		t.Errorf("a main line rule created before any record carries a line matches the component UID: %s", sql)
 	}
 	if _, ok := attrs["releaseLineUid"]; ok {
@@ -185,14 +185,14 @@ func TestGenerateAlertConfig_ReleaseLine(t *testing.T) {
 
 	params.stored = everyLineColumn
 	sql, _ = alert(params)
-	if !strings.HasSuffix(sql, "AND kubernetes_labels_openchoreo_dev_component_uid = 'comp-uid' AND "+
-		"kubernetes_labels_openchoreo_dev_release_line_uid IS NULL") {
+	if !strings.HasSuffix(sql, "AND kubernetes_labels_openriti_dev_component_uid = 'comp-uid' AND "+
+		"kubernetes_labels_openriti_dev_release_line_uid IS NULL") {
 		t.Errorf("a main line rule must exclude release line records: %s", sql)
 	}
 
 	params.ReleaseLineUID = testReleaseLineID
 	sql, attrs = alert(params)
-	if !strings.HasSuffix(sql, "AND kubernetes_labels_openchoreo_dev_release_line_uid = '"+testReleaseLineID+"'") ||
+	if !strings.HasSuffix(sql, "AND kubernetes_labels_openriti_dev_release_line_uid = '"+testReleaseLineID+"'") ||
 		strings.Contains(sql, "component_uid") {
 		t.Errorf("a release line rule must match the line UID alone: %s", sql)
 	}

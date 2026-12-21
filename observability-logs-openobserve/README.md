@@ -1,23 +1,23 @@
 # Observability Logs Module for OpenObserve
 
-[![Codecov](https://codecov.io/gh/openchoreo/community-modules/branch/main/graph/badge.svg?flag=observability-logs-openobserve)](https://app.codecov.io/gh/openchoreo/community-modules?flags%5B0%5D=observability-logs-openobserve)
+[![Codecov](https://codecov.io/gh/openriti-platform/ecosystem-modules/branch/main/graph/badge.svg?flag=observability-logs-openobserve)](https://app.codecov.io/gh/openriti-platform/ecosystem-modules?flags%5B0%5D=observability-logs-openobserve)
 
 This module collects container logs using [Fluent Bit](https://fluentbit.io) and stores them in [OpenObserve](https://openobserve.ai).
 
-> **Note:** The commands in this README install the latest module version. Refer to the [Compatibility](#compatibility) table below for the module version compatible with your OpenChoreo version.
+> **Note:** The commands in this README install the latest module version. Refer to the [Compatibility](#compatibility) table below for the module version compatible with your OpenRiti version.
 
 ## Prerequisites
 
-- [OpenChoreo](https://openchoreo.dev) must be installed with the **observability plane** enabled for this module to work. The observer reaches this module's adapter at `http://logs-adapter:9098`, which is the default value of `observer.logsAdapter.url` in the `openchoreo-observability-plane` helm chart, so no change to the observability plane is needed unless that value was overridden.
+- [OpenRiti](https://openriti.dev) must be installed with the **observability plane** enabled for this module to work. The observer reaches this module's adapter at `http://logs-adapter:9098`, which is the default value of `observer.logsAdapter.url` in the `openriti-observability-plane` helm chart, so no change to the observability plane is needed unless that value was overridden.
 
 ## Installation
 
 ### Pre-requisites
 
-OpenObserve credentials are required to configure it during installation and to access it. OpenChoreo uses the External Secrets Operator to manage secrets. Add your OpenObserve credentials (`ZO_ROOT_USER_EMAIL` and `ZO_ROOT_USER_PASSWORD`) to a secret store and use an `ExternalSecret` resource to generate a Kubernetes secret named `openobserve-admin-credentials` from it.
-Refer to the [secret management guide](https://openchoreo.dev/docs/platform-engineer-guide/secret-management/) for more details.
+OpenObserve credentials are required to configure it during installation and to access it. OpenRiti uses the External Secrets Operator to manage secrets. Add your OpenObserve credentials (`ZO_ROOT_USER_EMAIL` and `ZO_ROOT_USER_PASSWORD`) to a secret store and use an `ExternalSecret` resource to generate a Kubernetes secret named `openobserve-admin-credentials` from it.
+Refer to the [secret management guide](https://openriti.dev/docs/platform-engineer-guide/secret-management/) for more details.
 
-For example, the commands below add the secrets to OpenBao and pull them from the `ClusterSecretStore` created earlier in the [OpenChoreo installation guide](https://openchoreo.dev/docs).
+For example, the commands below add the secrets to OpenBao and pull them from the `ClusterSecretStore` created earlier in the [OpenRiti installation guide](https://openriti.dev/docs).
 
 ```bash
 kubectl exec -it -n openbao openbao-0 -- \
@@ -32,7 +32,7 @@ apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: openobserve-admin-credentials
-  namespace: openchoreo-observability-plane
+  namespace: openriti-observability-plane
 spec:
   refreshInterval: 1h
   secretStoreRef:
@@ -59,13 +59,13 @@ This chart includes two OpenObserve Helm chart dependencies:
 - **`openobserve-standalone`** — A single-node deployment that uses local disk storage. This is enabled by default and suitable for most use cases.
 - **`openobserve`** — A distributed, high-availability (HA) deployment with separate components (router, ingester, querier, etc.) that requires object storage (e.g. S3, MinIO). This is disabled by default.
 
-Install this module in your OpenChoreo cluster using:
+Install this module in your OpenRiti cluster using:
 
 ```bash
 helm upgrade --install observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
   --create-namespace \
-  --namespace openchoreo-observability-plane \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev
 ```
 
@@ -73,8 +73,8 @@ To switch to HA mode, disable the standalone chart and enable the distributed ch
 
 ```bash
 helm upgrade --install observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
-  --namespace openchoreo-observability-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --reset-then-reuse-values \
   --set openobserve-standalone.enabled=false \
@@ -93,8 +93,8 @@ to start collecting logs from the cluster and publish them to OpenObserve:
 
 ```bash
 helm upgrade observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
-  --namespace openchoreo-observability-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --reset-then-reuse-values \
   --set fluent-bit.enabled=true \
@@ -124,9 +124,9 @@ in-cluster `openobserve` Service:
 
 ```bash
 helm upgrade --install observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
   --create-namespace \
-  --namespace openchoreo-observability-plane \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --set-json common.httpRouteHostnames='["openobserve.<OBS_BASE_DOMAIN>"]'
 ```
@@ -141,9 +141,9 @@ the gateway endpoint:
 
 ```bash
 helm upgrade --install observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
   --create-namespace \
-  --namespace openchoreo-observability-plane \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --set fluent-bit.enabled=true \
   --set fluentBitCustomizations.clusterInstance=<cluster-name> \
@@ -159,7 +159,7 @@ helm upgrade --install observability-logs-openobserve \
 > **Note:**
 >
 > - `fluentBitCustomizations.clusterInstance` is required and must be unique per remote cluster — it is stamped on every log record and is what the platform logs API filters on to tell the clusters apart.
-> - The `openobserve-admin-credentials` secret must exist on the remote clusters as well, because Fluent Bit basic-authenticates directly to OpenObserve. If you don't have a shared secret backend, create it manually (see the [Multi-Cluster Connectivity](https://openchoreo.dev/docs/platform-engineer-guide/multi-cluster-connectivity/) guide).
+> - The `openobserve-admin-credentials` secret must exist on the remote clusters as well, because Fluent Bit basic-authenticates directly to OpenObserve. If you don't have a shared secret backend, create it manually (see the [Multi-Cluster Connectivity](https://openriti.dev/docs/platform-engineer-guide/multi-cluster-connectivity/) guide).
 > - `common.openObserveHost` and `common.openObservePort` must point at the gateway endpoint exposed from the observability plane cluster, and `common.openObserveHost` **must be the same hostname** listed in `common.httpRouteHostnames` on the observability plane release — Fluent Bit sends this value both as the connection address and as the HTTP `Host` header, so the two have to match for the `HTTPRoute` to select this module's route instead of another one on the same gateway (Fluent Bit's HTTP output has no option to send a different `Host` header than the one it connects to).
 > - Set `common.openObserveTlsEnabled=true` if the obs gateway listener is HTTPS, or `false` if it is plain HTTP. To verify the gateway certificate against a private CA, see [Verifying the gateway certificate](#verifying-the-gateway-certificate).
 > - `common.openObserveOrg` and `common.openObserveStream` must match the organization and stream configured in the observability plane cluster.
@@ -203,14 +203,14 @@ fluent-bit:
 
 ## Enable audit log collection
 
-OpenChoreo's audit trail is written by `openchoreo-api` and `observer` to their container
+OpenRiti's audit trail is written by `openriti-api` and `observer` to their container
 logs. This module can route those records to a stream of their own, `audit_logs`, kept
 under its own retention:
 
 ```bash
 helm upgrade observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
-  --namespace openchoreo-observability-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --reset-then-reuse-values \
   --set fluent-bit.enabled=true \
@@ -218,19 +218,19 @@ helm upgrade observability-logs-openobserve \
   --set auditLogs.enabled=true
 ```
 
-In a multi-cluster topology, set `auditLogs.enabled` on the cluster running `openchoreo-api`
+In a multi-cluster topology, set `auditLogs.enabled` on the cluster running `openriti-api`
 and `observer`, which is not necessarily the one running OpenObserve.
 
 ### Multi-cluster audit collection
 
-`observer` runs in the observability plane cluster and `openchoreo-api` in the control plane cluster, so both need Fluent Bit with audit enabled. Data plane and workflow plane clusters run neither producer and do not need `auditLogs.enabled`.
+`observer` runs in the observability plane cluster and `openriti-api` in the control plane cluster, so both need Fluent Bit with audit enabled. Data plane and workflow plane clusters run neither producer and do not need `auditLogs.enabled`.
 
 On the **observability plane cluster**, Fluent Bit ships to the in-cluster OpenObserve:
 
 ```bash
 helm upgrade observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
-  --namespace openchoreo-observability-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --reset-then-reuse-values \
   --set fluent-bit.enabled=true \
@@ -242,9 +242,9 @@ On the **control plane cluster**, install the chart with only Fluent Bit enabled
 
 ```bash
 helm upgrade --install observability-logs-openobserve \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-openobserve \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-openobserve \
   --create-namespace \
-  --namespace openchoreo-observability-plane \
+  --namespace openriti-observability-plane \
   --version 0.0.0-latest-dev \
   --set fluent-bit.enabled=true \
   --set fluentBitCustomizations.clusterInstance=<cp-cluster-name> \
@@ -260,7 +260,7 @@ helm upgrade --install observability-logs-openobserve \
 
 The `HTTPRoute` on the observability plane routes the audit stream's ingest path as well as the container logs stream's, so no extra gateway configuration is needed.
 
-`auditLogs.producers` needs no per-cluster change: it matches on namespace and container name, not on the cluster. Each record carries the `openchoreo_cluster_instance` of the cluster it was collected in.
+`auditLogs.producers` needs no per-cluster change: it matches on namespace and container name, not on the cluster. Each record carries the `openriti_cluster_instance` of the cluster it was collected in.
 
 ### Trusted producers
 
@@ -271,11 +271,11 @@ outside the list that prints an audit-shaped line still lands in the container l
 ```yaml
 auditLogs:
   producers:
-    - producer: openchoreo-api
-      namespace: openchoreo-control-plane
+    - producer: openriti-api
+      namespace: openriti-control-plane
       container: api-server
     - producer: observer
-      namespace: openchoreo-observability-plane
+      namespace: openriti-observability-plane
       container: observer
 ```
 
@@ -314,7 +314,7 @@ By default audit records go to the same OpenObserve as the container logs. To ke
 
 Port, organization and TLS fall back to their `common.*` values when unset, and are ignored unless the host is set. The stream is still `common.openObserveAuditStream`. Setting the host also switches Fluent Bit to the `openobserve-audit-credentials` Secret, even if the host names the same instance, so it must exist in the release namespace with `ZO_ROOT_USER_EMAIL` and `ZO_ROOT_USER_PASSWORD` keys. If it is missing, Fluent Bit logs `variable ${AUDIT_OPENOBSERVE_USERNAME} is used but not set` and the destination rejects the writes. Container logs are unaffected.
 
-Records from each cluster keep their `openchoreo_cluster_instance`, so a shared destination can still tell the clusters apart.
+Records from each cluster keep their `openriti_cluster_instance`, so a shared destination can still tell the clusters apart.
 
 This chart only ships records to that OpenObserve. It does not configure it, and the adapter keeps reading audit logs from `common.openObserveHost`'s OpenObserve. On the destination, create the audit stream with its retention and set `ZO_INGEST_ALLOWED_UPTO` as described under [Limitations](#limitations). If the destination is another release of this chart reached through its gateway, `auditLogs.output.org` and `common.openObserveAuditStream` must match that release's `common.openObserveOrg` and `common.openObserveAuditStream`, because its `HTTPRoute` only routes that path.
 
@@ -336,7 +336,7 @@ restart the Fluent Bit pods, so they keep running the previous configuration. Re
 after such an upgrade, in every cluster where the release was upgraded:
 
 ```bash
-kubectl rollout restart daemonset/fluent-bit -n openchoreo-observability-plane
+kubectl rollout restart daemonset/fluent-bit -n openriti-observability-plane
 ```
 
 The same applies after the `openobserve-admin-credentials` Secret changes, because Fluent Bit reads
@@ -355,9 +355,9 @@ Bundled upstream Helm charts:
 
 ## Compatibility
 
-> **Note:** The Helm chart versions specified in the installation commands above are for the latest module version compatible with the development version of OpenChoreo. Refer to the compatibility table below to determine the appropriate module version for your OpenChoreo installation.
+> **Note:** The Helm chart versions specified in the installation commands above are for the latest module version compatible with the development version of OpenRiti. Refer to the compatibility table below to determine the appropriate module version for your OpenRiti installation.
 
-| OpenChoreo Version | Module Version |
+| OpenRiti Version | Module Version |
 | ------------------ | -------------- |
 | v1.4.0 and later   | 0.9.x          |
 | v1.3.x             | 0.7.x, 0.8.x   |

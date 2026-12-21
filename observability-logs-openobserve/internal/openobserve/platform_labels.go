@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -52,7 +52,7 @@ const (
 	// ClusterInstanceField is the record-level cluster identifier the logs collector
 	// stamps. The key is flat - no dots, no slashes, no hyphens - so it survives
 	// OpenObserve's column-name normalisation unchanged.
-	ClusterInstanceField = "openchoreo_cluster_instance"
+	ClusterInstanceField = "openriti_cluster_instance"
 
 	// colTimestamp is the record timestamp, microseconds since epoch.
 	colTimestamp = "_timestamp"
@@ -73,7 +73,7 @@ const (
 // mangleLabelKey turns a Kubernetes label key into the column OpenObserve stores it in.
 //
 // OpenObserve collapses ".", "/" and "-" to "_" when it flattens a record, so
-// openchoreo.dev/component-uid is stored as kubernetes_labels_openchoreo_dev_component_uid.
+// openriti.dev/component-uid is stored as kubernetes_labels_openriti_dev_component_uid.
 // Callers pass the key as Kubernetes spells it and this is the only place that has to know.
 //
 // The transform is lossy and collisions are possible: "a.b/c", "a/b-c" and "a_b_c" all
@@ -101,25 +101,25 @@ func labelColumn(key string) string {
 // knownLabelKeys are the label keys this adapter can spell back in Kubernetes form.
 //
 // mangleLabelKey is not injective, so a stored column cannot be turned back into a label
-// key by manipulating the string - "openchoreo_dev_component_uid" could have come from
-// "openchoreo.dev/component-uid", "openchoreo/dev/component/uid", or a label literally
-// named "openchoreo_dev_component_uid". The only sound reverse is a lookup, so this lists
-// the keys OpenChoreo and the common ecosystem charts actually set. Anything outside it is
+// key by manipulating the string - "openriti_dev_component_uid" could have come from
+// "openriti.dev/component-uid", "openriti/dev/component/uid", or a label literally
+// named "openriti_dev_component_uid". The only sound reverse is a lookup, so this lists
+// the keys OpenRiti and the common ecosystem charts actually set. Anything outside it is
 // returned in its stored form rather than guessed at.
 var knownLabelKeys = []string{
-	"openchoreo.dev/component",
-	"openchoreo.dev/component-uid",
-	"openchoreo.dev/environment",
-	"openchoreo.dev/environment-uid",
-	"openchoreo.dev/project",
-	"openchoreo.dev/project-uid",
-	"openchoreo.dev/release-line",
-	"openchoreo.dev/release-line-uid",
-	"openchoreo.dev/release-line-component-uid",
-	"openchoreo.dev/namespace",
-	"openchoreo.dev/plane",
-	"openchoreo.dev/plane-id",
-	"openchoreo.dev/system-component",
+	"openriti.dev/component",
+	"openriti.dev/component-uid",
+	"openriti.dev/environment",
+	"openriti.dev/environment-uid",
+	"openriti.dev/project",
+	"openriti.dev/project-uid",
+	"openriti.dev/release-line",
+	"openriti.dev/release-line-uid",
+	"openriti.dev/release-line-component-uid",
+	"openriti.dev/namespace",
+	"openriti.dev/plane",
+	"openriti.dev/plane-id",
+	"openriti.dev/system-component",
 	"app.kubernetes.io/name",
 	"app.kubernetes.io/instance",
 	"app.kubernetes.io/component",

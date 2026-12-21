@@ -1,4 +1,4 @@
-# Copyright 2026 The OpenChoreo Authors
+# Copyright 2026 The OpenRiti Authors
 # SPDX-License-Identifier: Apache-2.0
 
 common:
@@ -24,17 +24,17 @@ common:
   openObserveTlsVhost: ""
 
 auditLogs:
-  # Requires fluent-bit where openchoreo-api and observer run.
+  # Requires fluent-bit where openriti-api and observer run.
   enabled: false
 
   # Each entry grants a workload write access to the audit trail. Update these if the
   # control or observability plane runs in a non-default namespace.
   producers:
-    - producer: openchoreo-api
-      namespace: openchoreo-control-plane
+    - producer: openriti-api
+      namespace: openriti-control-plane
       container: api-server
     - producer: observer
-      namespace: openchoreo-observability-plane
+      namespace: openriti-observability-plane
       container: observer
 
   # Separate OpenObserve for audit records. Setting host uses the
@@ -157,7 +157,7 @@ openobserve-standalone:
 
   extraEnv:
   # Allow alert webhook destinations that point at private IPs. OpenObserve's SSRF guard blocks private IPs by
-  # default, which rejects in-cluster webhook destinations. In OpenChoreo, OpenObserve invokes the webhook endpoint
+  # default, which rejects in-cluster webhook destinations. In OpenRiti, OpenObserve invokes the webhook endpoint
   # of the logs adapter running in the cluster. Hence this must be allowed.
   - name: ZO_SSRF_ALLOW_LOOPBACK
     value: "true"
@@ -188,7 +188,7 @@ openobserve:
 
   extraEnv:
   # Allow alert webhook destinations that point at private IPs. OpenObserve's SSRF guard blocks private IPs by
-  # default, which rejects in-cluster webhook destinations. In OpenChoreo, OpenObserve invokes the webhook endpoint
+  # default, which rejects in-cluster webhook destinations. In OpenRiti, OpenObserve invokes the webhook endpoint
   # of the logs adapter running in the cluster. Hence this must be allowed.
   - name: ZO_SSRF_ALLOW_LOOPBACK
     value: "true"
@@ -199,7 +199,7 @@ openobserve:
   fullnameOverride: "openobserve"
 
 ## -----------------------------------------------------------
-## Values for OpenChoreo specific customizations and workloads
+## Values for OpenRiti specific customizations and workloads
 ## -----------------------------------------------------------
 
 fluentBitCustomizations:
@@ -209,7 +209,7 @@ fluentBitCustomizations:
 
 adapter:
   enabled: true
-  observerUrl: "http://observer-internal.openchoreo-observability-plane:8081"
+  observerUrl: "http://observer-internal.openriti-observability-plane:8081"
 
   # Credentials to connect to OpenObserve
   openObserveCredentialsSecret:
@@ -218,7 +218,7 @@ adapter:
     passwordKey: "ZO_ROOT_USER_PASSWORD"
 
   image:
-    repository: "cr.openchoreo.dev/openchoreo/observability-logs-openobserve-adapter"
+    repository: "cr.openriti.dev/openriti-platform/observability-logs-openobserve-adapter"
     tag: "" # Defaults to Chart.AppVersion via the template
   resources:
     limits:
@@ -235,7 +235,7 @@ openObserveSetup:
   auditLogsRetentionDays: 365
 
   image:
-    repository: "cr.openchoreo.dev/openchoreo/observability-logs-openobserve-setup"
+    repository: "cr.openriti.dev/openriti-platform/observability-logs-openobserve-setup"
     tag: ""
 
   # Credentials to connect to OpenObserve

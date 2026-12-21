@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -208,7 +208,7 @@ func TestGenerateComponentLogsQuery(t *testing.T) {
 
 		q := query["query"].(map[string]interface{})
 		sql := q["sql"].(string)
-		if !strings.Contains(sql, `kubernetes_labels_openchoreo_dev_namespace = 'test-ns'`) {
+		if !strings.Contains(sql, `kubernetes_labels_openriti_dev_namespace = 'test-ns'`) {
 			t.Errorf("expected namespace filter in SQL: %s", sql)
 		}
 		if !strings.Contains(sql, `ORDER BY _timestamp DESC`) {
@@ -255,11 +255,11 @@ func TestGenerateComponentLogsQuery(t *testing.T) {
 		sql := q["sql"].(string)
 
 		checks := []string{
-			"kubernetes_labels_openchoreo_dev_namespace = 'test-ns'",
-			"kubernetes_labels_openchoreo_dev_project_uid = 'proj-1'",
-			"kubernetes_labels_openchoreo_dev_environment_uid = 'env-1'",
-			"kubernetes_labels_openchoreo_dev_component_uid = 'comp-1'",
-			"kubernetes_labels_openchoreo_dev_component_uid = 'comp-2'",
+			"kubernetes_labels_openriti_dev_namespace = 'test-ns'",
+			"kubernetes_labels_openriti_dev_project_uid = 'proj-1'",
+			"kubernetes_labels_openriti_dev_environment_uid = 'env-1'",
+			"kubernetes_labels_openriti_dev_component_uid = 'comp-1'",
+			"kubernetes_labels_openriti_dev_component_uid = 'comp-2'",
 			"log LIKE '%error%'",
 			"logLevel = 'ERROR'",
 			"logLevel = 'WARN'",
@@ -415,10 +415,10 @@ func TestGenerateAlertConfig(t *testing.T) {
 		if !strings.Contains(sql, "str_match(log, 'error')") {
 			t.Errorf("expected str_match in SQL: %s", sql)
 		}
-		if !strings.Contains(sql, "kubernetes_labels_openchoreo_dev_environment_uid = 'env-uid'") {
+		if !strings.Contains(sql, "kubernetes_labels_openriti_dev_environment_uid = 'env-uid'") {
 			t.Errorf("expected environment_uid filter in SQL: %s", sql)
 		}
-		if !strings.Contains(sql, "kubernetes_labels_openchoreo_dev_component_uid = 'comp-uid'") {
+		if !strings.Contains(sql, "kubernetes_labels_openriti_dev_component_uid = 'comp-uid'") {
 			t.Errorf("expected component_uid filter in SQL: %s", sql)
 		}
 

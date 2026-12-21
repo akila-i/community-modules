@@ -1,4 +1,4 @@
-# Copyright 2026 The OpenChoreo Authors
+# Copyright 2026 The OpenRiti Authors
 # SPDX-License-Identifier: Apache-2.0
 
 {{- if (index .Values "fluent-bit").enabled }}
@@ -54,7 +54,7 @@ data:
     [FILTER]
         Name modify
         Match kube.*
-        Set openchoreo_cluster_instance {{ .Values.fluentBitCustomizations.clusterInstance }}
+        Set openriti_cluster_instance {{ .Values.fluentBitCustomizations.clusterInstance }}
 {{- if .Values.auditLogs.enabled }}
 {{ range $p := .Values.auditLogs.producers }}
     [FILTER]

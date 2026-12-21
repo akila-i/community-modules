@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -28,11 +28,11 @@ func escapeSQLString(value string) string {
 
 // Pod label columns that place a log record on a component's release lines.
 const (
-	colComponentID   = "kubernetes_labels_openchoreo_dev_component_uid"
-	colReleaseLineID = "kubernetes_labels_openchoreo_dev_release_line_uid"
+	colComponentID   = "kubernetes_labels_openriti_dev_component_uid"
+	colReleaseLineID = "kubernetes_labels_openriti_dev_release_line_uid"
 	// colReleaseLineComponentID is the component UID on a release line's pods, which don't carry colComponentID.
-	colReleaseLineComponentID = "kubernetes_labels_openchoreo_dev_release_line_component_uid"
-	colReleaseLineName        = "kubernetes_labels_openchoreo_dev_release_line"
+	colReleaseLineComponentID = "kubernetes_labels_openriti_dev_release_line_component_uid"
+	colReleaseLineName        = "kubernetes_labels_openriti_dev_release_line"
 )
 
 // releaseLineFields are the label columns that place a record on a component's lines.
@@ -187,13 +187,13 @@ func generateComponentLogsCountQuery(params ComponentLogsParams, stream string, 
 
 	var conditions []string
 
-	conditions = append(conditions, "kubernetes_labels_openchoreo_dev_namespace = '"+escapeSQLString(params.Namespace)+"'")
+	conditions = append(conditions, "kubernetes_labels_openriti_dev_namespace = '"+escapeSQLString(params.Namespace)+"'")
 
 	if params.ProjectID != "" {
-		conditions = append(conditions, "kubernetes_labels_openchoreo_dev_project_uid = '"+escapeSQLString(params.ProjectID)+"'")
+		conditions = append(conditions, "kubernetes_labels_openriti_dev_project_uid = '"+escapeSQLString(params.ProjectID)+"'")
 	}
 	if params.EnvironmentID != "" {
-		conditions = append(conditions, "kubernetes_labels_openchoreo_dev_environment_uid = '"+escapeSQLString(params.EnvironmentID)+"'")
+		conditions = append(conditions, "kubernetes_labels_openriti_dev_environment_uid = '"+escapeSQLString(params.EnvironmentID)+"'")
 	}
 	conditions = append(conditions, releaseLineConditions(logReleaseLineFields, params.stored, params.ComponentIDs, params.ReleaseLineID, params.AllReleaseLines)...)
 	if params.SearchPhrase != "" {
@@ -283,7 +283,7 @@ func generateAlertConfig(params LogAlertParams, streamName string, logger *slog.
 	// A rule without a release line covers the component's main line.
 	scope := releaseLineConditions(logReleaseLineFields, params.stored, []string{params.ComponentUID}, params.ReleaseLineUID, false)
 	query := fmt.Sprintf(
-		"SELECT _timestamp FROM %s WHERE str_match(log, '%s') AND kubernetes_labels_openchoreo_dev_environment_uid = '%s' AND %s",
+		"SELECT _timestamp FROM %s WHERE str_match(log, '%s') AND kubernetes_labels_openriti_dev_environment_uid = '%s' AND %s",
 		quoteIdentifier(streamName),
 		escapeSQLString(params.SearchPattern),
 		escapeSQLString(params.EnvironmentUID),
@@ -338,7 +338,7 @@ func generateAlertConfig(params LogAlertParams, streamName string, logger *slog.
 			"operator":  sqlOperator,
 			"silence":   0,
 		},
-		"destinations":       []string{"openchoreo"},
+		"destinations":       []string{"openriti"},
 		"context_attributes": contextAttributes,
 	}
 
@@ -429,16 +429,16 @@ func generateComponentLogsQuery(params ComponentLogsParams, stream string, logge
 	var conditions []string
 
 	// Add namespace filter
-	conditions = append(conditions, "kubernetes_labels_openchoreo_dev_namespace = '"+escapeSQLString(params.Namespace)+"'")
+	conditions = append(conditions, "kubernetes_labels_openriti_dev_namespace = '"+escapeSQLString(params.Namespace)+"'")
 
 	// Add project filter
 	if params.ProjectID != "" {
-		conditions = append(conditions, "kubernetes_labels_openchoreo_dev_project_uid = '"+escapeSQLString(params.ProjectID)+"'")
+		conditions = append(conditions, "kubernetes_labels_openriti_dev_project_uid = '"+escapeSQLString(params.ProjectID)+"'")
 	}
 
 	// Add environment filter
 	if params.EnvironmentID != "" {
-		conditions = append(conditions, "kubernetes_labels_openchoreo_dev_environment_uid = '"+escapeSQLString(params.EnvironmentID)+"'")
+		conditions = append(conditions, "kubernetes_labels_openriti_dev_environment_uid = '"+escapeSQLString(params.EnvironmentID)+"'")
 	}
 
 	// Add optional component and release line filter

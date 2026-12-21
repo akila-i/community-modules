@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -10,7 +10,7 @@ import (
 
 func TestPlatformFilterField(t *testing.T) {
 	for filter, expected := range map[string]string{
-		"clusterInstance": "openchoreo_cluster_instance",
+		"clusterInstance": "openriti_cluster_instance",
 		"namespace":       "kubernetes_namespace_name",
 		"podName":         "kubernetes_pod_name",
 		"containerName":   "kubernetes_container_name",

@@ -1,4 +1,4 @@
-// Copyright 2026 The OpenChoreo Authors
+// Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
 package openobserve
@@ -20,7 +20,7 @@ func platformParams() PlatformLogsParams {
 
 func TestMangleLabelKey(t *testing.T) {
 	tests := []struct{ in, expected string }{
-		{"openchoreo.dev/component-uid", "openchoreo_dev_component_uid"},
+		{"openriti.dev/component-uid", "openriti_dev_component_uid"},
 		{"app.kubernetes.io/name", "app_kubernetes_io_name"},
 		{"pod-template-hash", "pod_template_hash"},
 		{"version", "version"},
@@ -37,8 +37,8 @@ func TestMangleLabelKey(t *testing.T) {
 // being guessed at.
 func TestRestoreLabelKey(t *testing.T) {
 	tests := []struct{ in, expected string }{
-		{"kubernetes_labels_openchoreo_dev_component_uid", "openchoreo.dev/component-uid"},
-		{"kubernetes_labels_openchoreo_dev_plane", "openchoreo.dev/plane"},
+		{"kubernetes_labels_openriti_dev_component_uid", "openriti.dev/component-uid"},
+		{"kubernetes_labels_openriti_dev_plane", "openriti.dev/plane"},
 		{"kubernetes_labels_app_kubernetes_io_name", "app.kubernetes.io/name"},
 		{"kubernetes_labels_pod_template_hash", "pod-template-hash"},
 		{"kubernetes_labels_some_vendor_thing", "some_vendor_thing"},
@@ -67,7 +67,7 @@ func TestGeneratePlatformLogsQuery(t *testing.T) {
 		params.Namespaces = []string{"ns1"}
 		params.PodNames = []string{"p1"}
 		params.ContainerNames = []string{"ct1"}
-		params.Labels = map[string]string{"openchoreo.dev/plane": "dataplane"}
+		params.Labels = map[string]string{"openriti.dev/plane": "dataplane"}
 		params.SearchPhrase = "boom"
 
 		raw, err := generatePlatformLogsQuery(params, "default", testLogger())
@@ -79,11 +79,11 @@ func TestGeneratePlatformLogsQuery(t *testing.T) {
 		// Multi-value fields OR within themselves and AND with each other.
 		for _, want := range []string{
 			`FROM "default"`,
-			"(openchoreo_cluster_instance = 'c1' OR openchoreo_cluster_instance = 'c2')",
+			"(openriti_cluster_instance = 'c1' OR openriti_cluster_instance = 'c2')",
 			"(kubernetes_namespace_name = 'ns1')",
 			"(kubernetes_pod_name = 'p1')",
 			"(kubernetes_container_name = 'ct1')",
-			"\"kubernetes_labels_openchoreo_dev_plane\" = 'dataplane'",
+			"\"kubernetes_labels_openriti_dev_plane\" = 'dataplane'",
 			"log LIKE '%boom%'",
 			"ORDER BY _timestamp DESC",
 		} {
@@ -190,7 +190,7 @@ func TestGeneratePlatformLogsQuery_EscapesEveryFilter(t *testing.T) {
 	// The literal must be quote-opened, contain the input with its quote doubled, and
 	// close - so the payload can never terminate the string and become executable.
 	for _, want := range []string{
-		`openchoreo_cluster_instance = ''' OR 1=1 --'`,
+		`openriti_cluster_instance = ''' OR 1=1 --'`,
 		`kubernetes_namespace_name = ''' OR 1=1 --'`,
 		`kubernetes_pod_name = ''' OR 1=1 --'`,
 		`kubernetes_container_name = ''' OR 1=1 --'`,
@@ -234,18 +234,18 @@ func TestGeneratePlatformLogsCountQuery(t *testing.T) {
 
 func TestParsePlatformLogEntry(t *testing.T) {
 	source := map[string]interface{}{
-		"log":                                    "something failed",
-		"openchoreo_cluster_instance":            "cluster1",
-		"kubernetes_namespace_name":              "ns1",
-		"kubernetes_pod_name":                    "pod-1",
-		"kubernetes_container_name":              "app",
-		"kubernetes_pod_ip":                      "10.0.0.1",
-		"kubernetes_host":                        "node-1",
-		"kubernetes_container_image":             "img:1",
-		"kubernetes_labels_openchoreo_dev_plane": "dataplane",
-		"kubernetes_labels_some_vendor_thing":    "v",
-		"kubernetes_labels_empty":                "",
-		"unrelated_column":                       "ignored",
+		"log":                                  "something failed",
+		"openriti_cluster_instance":            "cluster1",
+		"kubernetes_namespace_name":            "ns1",
+		"kubernetes_pod_name":                  "pod-1",
+		"kubernetes_container_name":            "app",
+		"kubernetes_pod_ip":                    "10.0.0.1",
+		"kubernetes_host":                      "node-1",
+		"kubernetes_container_image":           "img:1",
+		"kubernetes_labels_openriti_dev_plane": "dataplane",
+		"kubernetes_labels_some_vendor_thing":  "v",
+		"kubernetes_labels_empty":              "",
+		"unrelated_column":                     "ignored",
 	}
 
 	entry := parsePlatformLogEntry(pfStart.UnixMicro(), source)
@@ -264,7 +264,7 @@ func TestParsePlatformLogEntry(t *testing.T) {
 	}
 	// Known keys are restored; unknown ones keep their stored spelling; empty and
 	// non-label columns are not labels at all.
-	if entry.Labels["openchoreo.dev/plane"] != "dataplane" {
+	if entry.Labels["openriti.dev/plane"] != "dataplane" {
 		t.Errorf("known label key not restored: %v", entry.Labels)
 	}
 	if entry.Labels["some_vendor_thing"] != "v" {
@@ -373,7 +373,7 @@ func TestLogLevelCondition_UnknownLevel(t *testing.T) {
 
 func TestIsValidLabelKey(t *testing.T) {
 	valid := []string{
-		"openchoreo.dev/component-uid",
+		"openriti.dev/component-uid",
 		"app.kubernetes.io/name",
 		"pod-template-hash",
 		"version_id",
