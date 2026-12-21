@@ -61,7 +61,7 @@ jobs:
             fi
 
             # Check if any files in this module were changed
-            if ! echo "$CHANGED_FILES" | grep -q "^${module}/"; then
+            if ! grep -q "^${module}/" <<< "$CHANGED_FILES"; then
               continue
             fi
 

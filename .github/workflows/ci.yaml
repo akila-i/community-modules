@@ -59,7 +59,7 @@ jobs:
             fi
 
             # Check if any files in this module were changed
-            if ! echo "$CHANGED_FILES" | grep -q "^${module}/"; then
+            if ! grep -q "^${module}/" <<< "$CHANGED_FILES"; then
               continue
             fi
 
@@ -215,7 +215,7 @@ jobs:
             if [ -f "$VERSION_FILE" ]; then
               RELEASE_VERSION=$(tr -d '[:space:]' < "$VERSION_FILE")
               if [ -n "$RELEASE_VERSION" ] \
-                 && echo "$CHANGED_FILES" | grep -q "^${VERSION_FILE}$" \
+                 && grep -q "^${VERSION_FILE}$" <<< "$CHANGED_FILES" \
                  && ! git rev-parse "refs/tags/${module}-${RELEASE_VERSION}" >/dev/null 2>&1; then
                 SHOULD_RELEASE=true
               fi
